@@ -34,12 +34,12 @@ export default function MembershipPage() {
       <section aria-labelledby="pathways" className="py-20 md:py-28">
         <div className="container-site">
           <SectionHeader id="pathways" title="Pathways" />
-          <ul className="grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {pathways.map(([title, text], i) => (
-              <li key={title} className="bg-white p-6 md:p-8" data-reveal>
-                <p className="display tabular text-5xl text-red">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="display mt-4 text-3xl">{title}</h3>
-                <p className="mt-2 text-ink-soft">{text}</p>
+              <li key={title} className="bg-surface p-6 md:p-8" data-reveal>
+                <p className="display tabular text-[1.85rem] sm:text-4xl text-red">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="display mt-4 text-2xl">{title}</h3>
+                <p className="mt-2 text-fg-soft">{text}</p>
               </li>
             ))}
           </ul>
@@ -54,10 +54,10 @@ export default function MembershipPage() {
         </div>
       </section>
 
-      <section id="register" aria-labelledby="register-h" className="scroll-mt-28 bg-white py-20 md:py-28">
+      <section id="register" aria-labelledby="register-h" className="scroll-mt-28 bg-surface py-20 md:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="register-h" className="display text-5xl md:text-6xl">
+            <h2 id="register-h" className="display text-[1.85rem] sm:text-4xl md:text-5xl">
               Register Interest
             </h2>
           </div>

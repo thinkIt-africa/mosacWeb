@@ -23,17 +23,18 @@ export interface CalendarItem {
  * Compact and scannable, unlike the photo cards used for the archive.
  */
 export function CalendarList({ items, tone = "light" }: { items: CalendarItem[]; tone?: "light" | "dark" }) {
-  const dark = tone === "dark";
+  const dark = true; // the site is dark throughout; `tone` kept for compatibility
+  void tone;
   return (
-    <ol className={`divide-y border-y ${dark ? "divide-white/10 border-white/10" : "divide-black/10 border-black/10"}`}>
+    <ol className={`divide-y border-y ${dark ? "divide-white/10 border-white/10" : "divide-white/10 border-white/10"}`}>
       {items.map((it) => (
-        <li key={it.id} className="group relative grid grid-cols-[5.5rem_1fr] items-center gap-x-4 gap-y-2 py-5 md:grid-cols-[8rem_1fr_9rem_8rem_12rem] md:gap-x-6" data-reveal>
-          <div className={`border-l-4 pl-3 ${it.status.tone === "upcoming" || it.status.tone === "live" ? "border-red" : dark ? "border-white/20" : "border-black/15"}`}>
-            <p className="display tabular text-3xl leading-none md:text-4xl">{it.day}</p>
-            <p className={`eyebrow mt-1 ${dark ? "text-steel-300" : "text-ink-soft"}`}>{it.monthYear}</p>
+        <li key={it.id} className="group relative grid grid-cols-[5.5rem_1fr] transition-colors hover:bg-white/[0.03] items-center gap-x-4 gap-y-2 py-5 md:grid-cols-[8rem_1fr_9rem_8rem_12rem] md:gap-x-6" data-reveal>
+          <div className={`border-l-4 pl-3 ${it.status.tone === "upcoming" || it.status.tone === "live" ? "border-red" : dark ? "border-white/20" : "border-white/15"}`}>
+            <p className="display tabular text-2xl leading-none md:text-3xl">{it.day}</p>
+            <p className={`eyebrow mt-1 ${dark ? "text-steel-300" : "text-fg-soft"}`}>{it.monthYear}</p>
           </div>
           <div className="min-w-0">
-            <p className="display text-2xl md:text-3xl">
+            <p className="display text-xl md:text-2xl">
               {it.external ? (
                 <a href={it.href} rel="noopener" className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-red group-hover:underline-offset-4">
                   {it.title}
@@ -45,7 +46,7 @@ export function CalendarList({ items, tone = "light" }: { items: CalendarItem[];
                 </Link>
               )}
             </p>
-            <p className={`mt-1 text-sm ${dark ? "text-steel-300" : "text-ink-soft"}`}>{it.detail}</p>
+            <p className={`mt-1 text-sm ${dark ? "text-steel-300" : "text-fg-soft"}`}>{it.detail}</p>
           </div>
           <p className={`col-start-2 text-sm font-semibold md:col-start-auto ${dark ? "text-white" : "text-midnight"}`}>
             <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" className="mr-1.5 inline-block align-[-1px] text-red">
@@ -62,7 +63,7 @@ export function CalendarList({ items, tone = "light" }: { items: CalendarItem[];
                 href={withBase(it.ics)}
                 download
                 className={`inline-flex min-h-11 items-center gap-2 border px-3 text-xs font-bold tracking-wide uppercase ${
-                  dark ? "border-white/40 hover:bg-white hover:text-midnight" : "border-midnight/30 hover:bg-midnight hover:text-white"
+                  dark ? "border-white/40 hover:bg-white hover:text-midnight" : "border-white/30 hover:bg-midnight hover:text-white"
                 }`}
               >
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">

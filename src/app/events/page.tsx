@@ -35,17 +35,17 @@ export default async function EventsPage() {
       <section aria-labelledby="current" className="py-20 md:py-24">
         <div className="container-site">
           <SectionHeader id="current" title="Calendar" />
-          <div className="bg-white px-4 md:px-6">
+          <div className="bg-surface px-4 md:px-6">
             <CalendarList items={[...roundItems().filter((r) => r.status.tone !== "neutral"), ...upcoming.filter((e) => e.discipline !== "esports").map(eventItem), ...roundItems().filter((r) => r.status.tone === "neutral").reverse()]} />
           </div>
-          <p className="mt-8 max-w-2xl text-ink-soft">
+          <p className="mt-8 max-w-2xl text-fg-soft">
             The next calendar is being finalised. Explore our archive. The official FMU calendar is the governing
             reference.
           </p>
         </div>
       </section>
 
-      <section id="archive" aria-labelledby="archive-h" className="scroll-mt-28 bg-pit-200 py-20 md:py-24">
+      <section id="archive" aria-labelledby="archive-h" className="scroll-mt-28 bg-canvas-2 py-20 md:py-24">
         <div className="container-site">
           <SectionHeader id="archive-h" eyebrow="Find it, follow it, relive it" title="Event archive" />
           {/* Doc 01 archive cards include both esports seasons, so the current championship is listed here too. */}

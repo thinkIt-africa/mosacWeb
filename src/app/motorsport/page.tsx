@@ -65,16 +65,16 @@ export default function MotorsportPage() {
       />
 
       {pathways.map((p, i) => (
-        <section key={p.id} id={p.id} aria-labelledby={`${p.id}-h`} className={`scroll-mt-28 py-16 md:py-24 ${i % 2 ? "bg-white" : ""}`}>
+        <section key={p.id} id={p.id} aria-labelledby={`${p.id}-h`} className={`scroll-mt-28 py-16 md:py-24 ${i % 2 ? "bg-surface" : ""}`}>
           <div className="container-site grid items-center gap-10 lg:grid-cols-12">
             <div className={`relative aspect-[4/3] overflow-hidden bg-navy lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`} data-reveal>
               <Photo asset={mediaFor(p.asset)} sizes="(min-width: 1024px) 55vw, 100vw" />
             </div>
             <div className="lg:col-span-5" data-reveal>
-              <h2 id={`${p.id}-h`} className="display text-5xl md:text-6xl">
+              <h2 id={`${p.id}-h`} className="display text-[1.85rem] sm:text-4xl md:text-5xl">
                 {p.title}
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-ink-soft">{p.text}</p>
+              <p className="mt-5 text-lg leading-relaxed text-fg-soft">{p.text}</p>
               <div className="mt-8">
                 <ButtonLink href={p.cta.href} variant="outline-dark">
                   {p.cta.label}
@@ -91,7 +91,7 @@ export default function MotorsportPage() {
           <ol className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s} className="bg-midnight p-6" data-reveal>
-                <p className="display tabular text-5xl text-red">{String(i + 1).padStart(2, "0")}</p>
+                <p className="display tabular text-[1.85rem] sm:text-4xl text-red">{String(i + 1).padStart(2, "0")}</p>
                 <p className="mt-3 text-lg">{s}</p>
               </li>
             ))}

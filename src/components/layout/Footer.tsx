@@ -4,8 +4,12 @@ import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-midnight text-white">
-      <div aria-hidden="true" className="h-1.5 bg-red" />
+    <footer className="relative isolate overflow-hidden bg-midnight-900 text-white">
+      <div aria-hidden="true" className="flex h-1.5">
+        <span className="flex-[5] bg-red" />
+        <span className="flex-1 bg-gold" />
+        <span className="flex-[2] bg-steel" />
+      </div>
       <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
           <Logo />

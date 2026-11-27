@@ -33,17 +33,17 @@ export function EnquiryForm({ formId, fields, submitLabel }: { formId: string; f
       {fields.map((f) => {
         const id = `${formId}-${f.name}`;
         const describedBy = [f.hint ? `${id}-hint` : null, err[f.name] ? `${id}-err` : null].filter(Boolean).join(" ") || undefined;
-        const cls = `mt-2 block w-full border-2 bg-white px-4 py-3 text-base outline-none focus:border-midnight ${
-          err[f.name] ? "border-red-700" : "border-black/15"
+        const cls = `mt-2 block w-full border-2 bg-surface px-4 py-3 text-base outline-none focus:border-gold ${
+          err[f.name] ? "border-red-400" : "border-white/15"
         }`;
         return (
           <div key={f.name}>
             <label htmlFor={id} className="font-semibold">
               {f.label}
-              {!f.required && <span className="font-normal text-ink-soft"> (optional)</span>}
+              {!f.required && <span className="font-normal text-fg-soft"> (optional)</span>}
             </label>
             {f.hint && (
-              <p id={`${id}-hint`} className="mt-1 text-sm text-ink-soft">
+              <p id={`${id}-hint`} className="mt-1 text-sm text-fg-soft">
                 {f.hint}
               </p>
             )}
@@ -71,7 +71,7 @@ export function EnquiryForm({ formId, fields, submitLabel }: { formId: string; f
               />
             )}
             {err[f.name] && (
-              <p id={`${id}-err`} className="mt-1 text-sm font-semibold text-red-700">
+              <p id={`${id}-err`} className="mt-1 text-sm font-semibold text-red-400">
                 {err[f.name]}
               </p>
             )}
@@ -91,7 +91,7 @@ export function EnquiryForm({ formId, fields, submitLabel }: { formId: string; f
           <span>I agree that MOSAC may use these details to respond to my enquiry, as described in the privacy notice.</span>
         </label>
         {err.consent && (
-          <p id={`${formId}-consent-err`} className="mt-1 text-sm font-semibold text-red-700">
+          <p id={`${formId}-consent-err`} className="mt-1 text-sm font-semibold text-red-400">
             {err.consent}
           </p>
         )}
@@ -109,7 +109,7 @@ export function EnquiryForm({ formId, fields, submitLabel }: { formId: string; f
         {state.message && state.status !== "idle" && (
           <p
             className={`border-l-4 px-4 py-3 ${
-              state.status === "success" ? "border-steel bg-steel/10" : state.status === "not-connected" ? "border-gold bg-gold/15" : "border-red-700 bg-red/10"
+              state.status === "success" ? "border-steel bg-steel/10" : state.status === "not-connected" ? "border-gold bg-gold/15" : "border-red-400 bg-red/10"
             }`}
           >
             {state.message}

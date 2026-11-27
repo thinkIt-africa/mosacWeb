@@ -22,10 +22,10 @@ export function NewsBrowser({ articles }: { articles: Article[] }) {
             aria-pressed={cat === c}
             onClick={() => setCat(c)}
             className={`min-h-11 px-4 text-sm font-bold tracking-wide uppercase ${
-              cat === c ? "bg-midnight text-white" : "bg-white text-midnight ring-1 ring-black/10 hover:bg-pit-200"
+              cat === c ? "bg-red-600 text-white" : "bg-surface text-fg ring-1 ring-white/10 hover:bg-surface-2"
             }`}
           >
-            {c} <span className="ml-1 font-semibold opacity-70">({c === "All" ? articles.length : counts[c]})</span>
+            {c} <span className="ml-1 font-semibold opacity-90">({c === "All" ? articles.length : counts[c]})</span>
           </button>
         ))}
       </div>

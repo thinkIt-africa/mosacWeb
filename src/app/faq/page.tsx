@@ -22,16 +22,16 @@ export default function FaqPage() {
       <PageHero eyebrow="FAQ" title="Frequently asked questions" />
       <section className="py-16 md:py-24">
         <div className="container-site max-w-4xl!">
-          <div className="divide-y divide-black/10 border-y border-black/10">
+          <div className="divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (
               <details key={q} className="group py-2">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                   {q}
-                  <span aria-hidden="true" className="text-2xl text-red-700 transition-transform group-open:rotate-45">
+                  <span aria-hidden="true" className="text-2xl text-red-400 transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="pb-4 leading-relaxed text-ink-soft">{a}</p>
+                <p className="pb-4 leading-relaxed text-fg-soft">{a}</p>
               </details>
             ))}
           </div>

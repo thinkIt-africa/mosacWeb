@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export function Eyebrow({ children, tone = "dark" }: { children: ReactNode; tone?: "dark" | "light" }) {
-  return <p className={`eyebrow ${tone === "light" ? "text-gold" : "text-red-700"}`}>{children}</p>;
+  return <p className={`eyebrow ${tone === "light" ? "text-gold" : "text-gold"}`}>{children}</p>;
 }
 
 /** Section heading: eyebrow, display title and optional "see all" link. */
@@ -23,7 +23,7 @@ export function SectionHeader({
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
       <div>
         {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
-        <h2 id={id} className={`display mt-2 text-4xl md:text-6xl ${tone === "light" ? "text-white" : "text-midnight"}`}>
+        <h2 id={id} className={`display mt-2 text-3xl md:text-5xl text-fg`}>
           {title}
         </h2>
       </div>
@@ -31,7 +31,7 @@ export function SectionHeader({
         <Link
           href={link.href}
           className={`text-sm font-bold tracking-wide uppercase underline decoration-2 underline-offset-4 ${
-            tone === "light" ? "text-white decoration-gold" : "text-midnight decoration-red"
+            tone === "light" ? "text-white decoration-gold" : "text-fg decoration-red"
           }`}
         >
           {link.label} <span aria-hidden="true">→</span>
@@ -46,7 +46,7 @@ export function StatusTag({ label, tone = "neutral" }: { label: string; tone?: "
   const tones = {
     live: "bg-red-600 text-white",
     upcoming: "bg-gold text-midnight",
-    neutral: "bg-pit-200 text-ink-soft",
+    neutral: "bg-white/10 text-fg-soft",
     draft: "bg-steel text-white",
   };
   return (

@@ -55,15 +55,15 @@ export default function SafetyPage() {
         <div className="container-site">
           <nav aria-label="Safety guidance" className="mb-10 flex flex-wrap gap-2">
             {groups.map((g) => (
-              <a key={g.id} href={`#${g.id}`} className="min-h-11 bg-white px-5 py-3 text-sm font-bold tracking-wide uppercase ring-1 ring-black/10 hover:bg-midnight hover:text-white">
+              <a key={g.id} href={`#${g.id}`} className="min-h-11 bg-surface px-5 py-3 text-sm font-bold tracking-wide uppercase ring-1 ring-white/10 hover:bg-midnight hover:text-white">
                 {g.title}
               </a>
             ))}
           </nav>
           <div className="grid gap-6 lg:grid-cols-3">
             {groups.map((g) => (
-              <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 bg-white p-6 ring-1 ring-black/10 md:p-8">
-                <h2 id={`${g.id}-h`} className="display text-4xl">
+              <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 bg-surface p-6 ring-1 ring-white/10 md:p-8">
+                <h2 id={`${g.id}-h`} className="display text-3xl">
                   {g.title}
                 </h2>
                 <ul className="mt-6 space-y-3">
@@ -77,7 +77,7 @@ export default function SafetyPage() {
               </section>
             ))}
           </div>
-          <div className="mt-12 max-w-3xl border-l-4 border-midnight bg-white p-6">
+          <div className="mt-12 max-w-3xl border-l-4 border-midnight bg-surface p-6">
             <p className="font-semibold">
               This page summarises good practice. It does not replace event-specific official regulations or emergency
               instructions.

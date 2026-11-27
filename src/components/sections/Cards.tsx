@@ -10,7 +10,7 @@ export function EventCard({ event }: { event: MosacEvent }) {
   const asset = event.cover ? mediaFor(event.cover) : undefined;
   const live = event.status === "running" || event.status === "open";
   return (
-    <article className="group relative flex flex-col bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-lg" data-reveal>
+    <article className="card-race group relative flex flex-col bg-surface ring-1 ring-white/10" data-reveal>
       <div className="relative aspect-[16/10] overflow-hidden bg-navy">
         {asset ? (
           <Photo
@@ -27,7 +27,7 @@ export function EventCard({ event }: { event: MosacEvent }) {
               <span className="h-full w-1.5 bg-red" />
             </div>
             <div>
-              <p aria-hidden="true" className="display tabular text-6xl text-white/90">
+              <p aria-hidden="true" className="display tabular text-5xl text-white/90">
                 {event.startDate.slice(0, 4)}
               </p>
               <p className="mt-1 text-sm text-steel-300">{event.district ?? "Uganda"} · Archive photos to come</p>
@@ -39,16 +39,16 @@ export function EventCard({ event }: { event: MosacEvent }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="eyebrow tabular text-red-700">
+        <p className="eyebrow tabular text-red-400">
           {eventDateLabel(event)} · {disciplineLabel[event.discipline]}
         </p>
-        <h3 className="display mt-2 text-3xl">
+        <h3 className="display mt-2 text-2xl">
           <Link href={`/events/${event.slug}`} className="after:absolute after:inset-0">
             {event.title}
           </Link>
         </h3>
-        <p className="mt-2 text-sm text-ink-soft">{event.district ?? "Uganda"}</p>
-        <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-ink-soft">{event.summary}</p>
+        <p className="mt-2 text-sm text-fg-soft">{event.district ?? "Uganda"}</p>
+        <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-fg-soft">{event.summary}</p>
         <p className="mt-auto pt-5 text-sm font-bold tracking-wide uppercase">
           {event.status === "archived" ? "Event story" : "Event guide"} <span aria-hidden="true">→</span>
         </p>
@@ -73,7 +73,7 @@ export function ArticleCard({ article, large = false }: { article: Article; larg
           </div>
         )}
       </div>
-      <p className="eyebrow mt-4 text-red-700">
+      <p className="eyebrow mt-4 text-red-400">
         {article.category}
         {article.approved && (
           <>
@@ -87,8 +87,8 @@ export function ArticleCard({ article, large = false }: { article: Article; larg
           {article.headline}
         </Link>
       </h3>
-      <p className="mt-2 leading-relaxed text-ink-soft">{article.standfirst}</p>
-      {article.approved && article.author && <p className="mt-3 text-sm text-ink-soft">By {article.author}</p>}
+      <p className="mt-2 leading-relaxed text-fg-soft">{article.standfirst}</p>
+      {article.approved && article.author && <p className="mt-3 text-sm text-fg-soft">By {article.author}</p>}
     </article>
   );
 }
@@ -97,11 +97,11 @@ export function RoundCard({ round, index }: { round: EsportsRound; index: number
   const done = round.status === "completed" || round.status === "final";
   return (
     <li
-      className={`relative flex flex-col justify-between p-5 md:p-6 ${done ? "bg-navy text-white" : "bg-white text-midnight ring-1 ring-black/10"}`}
+      className={`relative flex flex-col justify-between p-5 md:p-6 ${done ? "bg-navy text-white" : "bg-surface text-fg ring-1 ring-white/10"}`}
       data-reveal
     >
-      <div className="flex items-start justify-between gap-3">
-        <span className={`display text-6xl tabular ${done ? "text-white/20" : "text-red"}`} aria-hidden="true">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <span className={`display text-[1.85rem] sm:text-4xl tabular md:text-5xl ${done ? "text-steel-300" : "text-red"}`} aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>
         <StatusTag
@@ -110,9 +110,9 @@ export function RoundCard({ round, index }: { round: EsportsRound; index: number
         />
       </div>
       <div className="mt-8">
-        <h3 className="display text-3xl">{round.name}</h3>
-        {round.dates && <p className={`mt-1 font-semibold tabular ${done ? "text-white" : "text-midnight"}`}>{round.dates}</p>}
-        {round.stages && <p className={`mt-1 text-sm ${done ? "text-steel-300" : "text-ink-soft"}`}>{round.stages}</p>}
+        <h3 className="display text-2xl">{round.name}</h3>
+        {round.dates && <p className={`mt-1 font-semibold tabular ${done ? "text-white" : "text-fg"}`}>{round.dates}</p>}
+        {round.stages && <p className={`mt-1 text-sm ${done ? "text-steel-300" : "text-fg-soft"}`}>{round.stages}</p>}
       </div>
     </li>
   );

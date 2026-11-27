@@ -58,11 +58,11 @@ export default async function EsportsPage() {
           <p className="max-w-3xl text-xl leading-relaxed" data-reveal>
             {championship.about}
           </p>
-          <ul className="mt-12 grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {roles.map((r) => (
-              <li key={r.org} className={`p-6 md:p-8 ${r.org === "MOSAC" ? "bg-midnight text-white" : "bg-white"}`} data-reveal>
-                <p className="display text-4xl">{r.org}</p>
-                <p className={`mt-3 font-semibold ${r.org === "MOSAC" ? "text-gold" : "text-red-700"}`}>{r.role}</p>
+              <li key={r.org} className={`p-6 md:p-8 ${r.org === "MOSAC" ? "bg-midnight text-white" : "bg-surface"}`} data-reveal>
+                <p className="display text-3xl">{r.org}</p>
+                <p className={`mt-3 font-semibold ${r.org === "MOSAC" ? "text-gold" : "text-red-400"}`}>{r.role}</p>
               </li>
             ))}
           </ul>
@@ -70,7 +70,7 @@ export default async function EsportsPage() {
       </section>
 
       {/* Rounds (dates from the thinkIT platform) */}
-      <section aria-labelledby="calendar" className="bg-pit-200 py-20 md:py-28">
+      <section aria-labelledby="calendar" className="bg-canvas-2 py-20 md:py-28">
         <div className="container-site">
           <SectionHeader id="calendar" title={`${championship.season} dates`} />
           <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -97,24 +97,24 @@ export default async function EsportsPage() {
               <Eyebrow>Format</Eyebrow>
               <p className="mt-3 text-xl leading-relaxed">{championship.format}</p>
             </div>
-            <div className="border-l-4 border-red bg-white p-6">
+            <div className="border-l-4 border-red bg-surface p-6">
               <Eyebrow>2025 legacy</Eyebrow>
               <p className="mt-2 text-lg">{championship.legacy}</p>
             </div>
             <div>
               <Eyebrow>Why it matters</Eyebrow>
-              <p className="mt-3 text-lg leading-relaxed text-ink-soft">{championship.whyItMatters}</p>
+              <p className="mt-3 text-lg leading-relaxed text-fg-soft">{championship.whyItMatters}</p>
             </div>
-            <div className="border-t border-black/10 pt-6">
+            <div className="border-t border-white/10 pt-6">
               <Eyebrow>Venue</Eyebrow>
-              <p className="display mt-1 text-2xl">{championship.venue}</p>
+              <p className="display mt-1 text-xl">{championship.venue}</p>
             </div>
           </div>
           <div className="lg:col-span-6" data-reveal>
             <div className="relative aspect-[4/3] overflow-hidden bg-navy">
               <Photo asset={mediaFor("esportsLaunchGroup")} sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
-            <PhotoCredit asset={mediaFor("esportsLaunchGroup")} className="mt-3 text-ink-soft!" />
+            <PhotoCredit asset={mediaFor("esportsLaunchGroup")} className="mt-3 text-fg-soft!" />
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="relative aspect-square overflow-hidden bg-navy">
                 <Photo asset={mediaFor("esportsPanel")} sizes="(min-width: 1024px) 22vw, 50vw" />
@@ -128,13 +128,13 @@ export default async function EsportsPage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="esports-faq" className="bg-white py-20 md:py-28">
+      <section aria-labelledby="esports-faq" className="bg-surface py-20 md:py-28">
         <div className="container-site max-w-4xl!">
           <SectionHeader id="esports-faq" title="FAQ" />
           {faq.map((item) => (
-            <div key={item.q} className="border-y border-black/10 py-6">
+            <div key={item.q} className="border-y border-white/10 py-6">
               <h3 className="text-lg font-semibold">{item.q}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{item.a}</p>
+              <p className="mt-2 leading-relaxed text-fg-soft">{item.a}</p>
             </div>
           ))}
         </div>

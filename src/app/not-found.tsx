@@ -5,7 +5,7 @@ export default function NotFound() {
     <section className="bg-midnight py-28 text-white md:py-40">
       <div className="container-site">
         <p className="eyebrow text-gold">Error 404</p>
-        <h1 className="display mt-4 text-6xl md:text-8xl">
+        <h1 className="display mt-4 text-5xl md:text-6xl">
           Wrong turn?
           <br />
           <span className="text-red">Let’s get you back on track.</span>

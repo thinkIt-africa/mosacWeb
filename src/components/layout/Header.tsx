@@ -54,7 +54,9 @@ export function Header() {
   }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-midnight text-white">
+    <header className="sticky top-0 z-50 border-b border-white/10 text-white">
+      {/* Glass background on its own layer, so the fixed mobile drawer is not trapped by backdrop-filter */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-midnight/80 backdrop-blur-xl" />
       {/* Utility bar (03, section C) */}
       <div className="hidden border-b border-white/10 bg-midnight-900 md:block">
         <div className="container-site flex h-9 items-center justify-between text-xs text-steel-300">
@@ -104,7 +106,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/membership"
-            className="hidden min-h-11 items-center bg-red-600 px-5 text-sm font-bold tracking-wide uppercase hover:bg-red-700 sm:inline-flex"
+            className="btn-race hidden min-h-11 items-center bg-red-600 text-sm font-bold tracking-[0.08em] uppercase shadow-[0_8px_24px_-10px_rgba(231,53,59,0.9)] transition-colors hover:bg-red-700 sm:inline-flex"
           >
             Join MOSAC
           </Link>
@@ -133,6 +135,8 @@ export function Header() {
         </div>
       </div>
 
+      {/* Scroll progress, like a lap-progress bar */}
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-[-1px] h-0.5 bg-gradient-to-r from-red via-red to-gold" />
       <MobileDrawer open={drawerOpen} pathname={pathname} />
     </header>
   );
@@ -188,14 +192,14 @@ function DesktopItem({
       <div
         id={panelId}
         hidden={!open}
-        className="absolute top-full left-0 w-80 border-t-[3px] border-red bg-white text-midnight shadow-xl"
+        className="absolute top-full left-0 w-80 border-t-[3px] border-red bg-surface text-fg shadow-2xl shadow-black/50"
       >
         <ul className="py-2">
           {item.children.map((child) => (
             <li key={child.href}>
-              <Link href={child.href} className="block px-5 py-3 hover:bg-pit focus-visible:bg-pit">
+              <Link href={child.href} className="block px-5 py-3 hover:bg-surface-2 focus-visible:bg-surface-2">
                 <span className="block text-sm font-bold tracking-wide uppercase">{child.label}</span>
-                {child.description && <span className="mt-0.5 block text-sm text-ink-soft">{child.description}</span>}
+                {child.description && <span className="mt-0.5 block text-sm text-fg-soft">{child.description}</span>}
               </Link>
             </li>
           ))}
@@ -224,7 +228,7 @@ function MobileDrawer({ open, pathname }: { open: boolean; pathname: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`display flex min-h-14 items-center text-3xl ${active ? "text-gold" : ""}`}
+                    className={`display flex min-h-14 items-center text-2xl ${active ? "text-gold" : ""}`}
                   >
                     {item.label}
                   </Link>
@@ -240,7 +244,7 @@ function MobileDrawer({ open, pathname }: { open: boolean; pathname: string }) {
                   aria-expanded={isOpen}
                   aria-controls={id}
                   onClick={() => setExpanded(isOpen ? null : item.label)}
-                  className={`display flex min-h-14 w-full items-center justify-between text-3xl ${active ? "text-gold" : ""}`}
+                  className={`display flex min-h-14 w-full items-center justify-between text-2xl ${active ? "text-gold" : ""}`}
                 >
                   {item.label}
                   <span aria-hidden="true" className="text-2xl">

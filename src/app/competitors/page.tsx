@@ -44,11 +44,11 @@ export default function CompetitorsPage() {
       <section className="py-20 md:py-28">
         <div className="container-site">
           <PendingNote />
-          <ul id="documents" className="scroll-mt-32 mt-10 grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul id="documents" className="scroll-mt-32 mt-10 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {sections.map((s) => (
-              <li key={s} className="flex items-center justify-between bg-white p-6">
+              <li key={s} className="flex items-center justify-between bg-surface p-6">
                 <span className="font-semibold">{s}</span>
-                <span className="text-xs font-bold tracking-wide text-ink-soft uppercase">No documents yet</span>
+                <span className="text-xs font-bold tracking-wide text-fg-soft uppercase">No documents yet</span>
               </li>
             ))}
           </ul>

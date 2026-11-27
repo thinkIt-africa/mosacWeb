@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
             <Eyebrow tone="light">{article.category}</Eyebrow>
             {!article.approved && <StatusTag label="Draft" tone="draft" />}
           </div>
-          <h1 className="display mt-4 text-5xl md:text-7xl">{article.headline}</h1>
+          <h1 className="display mt-4 text-[1.85rem] sm:text-4xl md:text-5xl">{article.headline}</h1>
           <p className="mt-6 text-xl leading-relaxed text-white/85">{article.standfirst}</p>
           {article.approved && (
             <p className="mt-6 text-sm text-steel-300">
@@ -54,8 +54,8 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
         </div>
       </div>
       <div className="container-site max-w-3xl! pt-16 pb-20">
-        <PhotoCredit asset={asset} className="text-ink-soft!" />
-        <div className="prose-mosac mt-6 text-lg text-ink">
+        <PhotoCredit asset={asset} className="text-fg-soft!" />
+        <div className="prose-mosac mt-6 text-lg text-fg">
           {article.body.map((s, i) => (
             <div key={i}>
               {s.heading && <h2>{s.heading}</h2>}
@@ -64,8 +64,8 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
           ))}
         </div>
         {article.sources?.length ? (
-          <div className="mt-10 border-t border-black/10 pt-6">
-            <p className="eyebrow text-ink-soft">Sources</p>
+          <div className="mt-10 border-t border-white/10 pt-6">
+            <p className="eyebrow text-fg-soft">Sources</p>
             <ul className="mt-2 space-y-1">
               {article.sources.map((s) => (
                 <li key={s.url}>
@@ -77,7 +77,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
             </ul>
           </div>
         ) : null}
-        <p className="mt-10 text-sm text-ink-soft">
+        <p className="mt-10 text-sm text-fg-soft">
           {/* Doc 01 article template: "corrections notice" */}
           Corrections: <Link href="/contact" className="underline">contact the club</Link>.
         </p>

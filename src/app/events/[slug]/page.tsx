@@ -67,7 +67,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <section className="py-16 md:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <dl className="divide-y divide-black/10 border-y border-black/10 bg-white px-6">
+            <dl className="divide-y divide-white/10 border-y border-white/10 bg-surface px-6">
               {[
                 ["Status", <StatusTag key="s" label={eventStatusLabel[event.status]} tone={event.status === "archived" ? "neutral" : "upcoming"} />],
                 ["Date", eventDateLabel(event)],
@@ -77,7 +77,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 ...(event.result ? [[event.result.label, event.result.value]] : []),
               ].map(([k, v]) => (
                 <div key={k as string} className="flex items-center justify-between gap-4 py-4">
-                  <dt className="eyebrow text-ink-soft">{k}</dt>
+                  <dt className="eyebrow text-fg-soft">{k}</dt>
                   <dd className="text-right font-semibold">{v}</dd>
                 </div>
               ))}
@@ -94,11 +94,11 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
               event.body.map((s) => (
                 <div key={s.text.slice(0, 24)}>
                   {s.heading && <h2>{s.heading}</h2>}
-                  <p className="text-lg text-ink-soft">{s.text}</p>
+                  <p className="text-lg text-fg-soft">{s.text}</p>
                 </div>
               ))
             ) : (
-              <p className="text-lg text-ink-soft">The full event story and results will be added from the club archive.</p>
+              <p className="text-lg text-fg-soft">The full event story and results will be added from the club archive.</p>
             )}
             {event.verification === "pending" && (
               <div className="mt-8">
@@ -106,8 +106,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
               </div>
             )}
             {event.sources?.length ? (
-              <div className="mt-10 border-t border-black/10 pt-6">
-                <p className="eyebrow text-ink-soft">Sources</p>
+              <div className="mt-10 border-t border-white/10 pt-6">
+                <p className="eyebrow text-fg-soft">Sources</p>
                 <ul className="mt-2 space-y-1">
                   {event.sources.map((s) => (
                     <li key={s.url}>
@@ -123,7 +123,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         </div>
       </section>
       {event.gallery?.length ? (
-        <section aria-labelledby="event-gallery" className="bg-white py-16 md:py-24">
+        <section aria-labelledby="event-gallery" className="bg-surface py-16 md:py-24">
           <div className="container-site">
             <SectionHeader id="event-gallery" eyebrow="Gallery" title={`${event.title} in pictures`} />
             <Gallery items={event.gallery.map((k) => mediaFor(k))} />

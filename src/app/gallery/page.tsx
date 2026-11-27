@@ -32,7 +32,7 @@ export default async function GalleryPage() {
         }
       />
 
-      <nav id="collections" aria-label="Collections" className="sticky top-[72px] z-30 border-b border-black/10 bg-pit/95 backdrop-blur md:top-[108px]">
+      <nav id="collections" aria-label="Collections" className="sticky top-[72px] z-30 border-b border-white/10 bg-canvas/95 backdrop-blur md:top-[108px]">
         <ul className="container-site flex gap-1 overflow-x-auto py-3">
           {collections.map((e) => (
             <li key={e.slug} className="shrink-0">
@@ -45,14 +45,14 @@ export default async function GalleryPage() {
       </nav>
 
       {collections.map((e, i) => (
-        <section key={e.slug} id={e.slug} aria-labelledby={`${e.slug}-h`} className={`scroll-mt-44 py-16 md:py-20 ${i % 2 ? "bg-white" : ""}`}>
+        <section key={e.slug} id={e.slug} aria-labelledby={`${e.slug}-h`} className={`scroll-mt-44 py-16 md:py-20 ${i % 2 ? "bg-surface" : ""}`}>
           <div className="container-site">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow text-red-700">
+                <p className="eyebrow text-red-400">
                   {eventDateLabel(e)} · {disciplineLabel[e.discipline]} · {e.gallery!.length} photos
                 </p>
-                <h2 id={`${e.slug}-h`} className="display mt-2 text-4xl md:text-5xl">
+                <h2 id={`${e.slug}-h`} className="display mt-2 text-3xl md:text-4xl">
                   {e.title}
                 </h2>
               </div>

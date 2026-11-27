@@ -35,7 +35,7 @@ export default function AboutPage() {
             <div className="relative aspect-[16/10] overflow-hidden bg-navy">
               <Photo asset={mediaFor("kigeziGroup")} sizes="(min-width: 1024px) 55vw, 100vw" />
             </div>
-            <PhotoCredit asset={mediaFor("kigeziGroup")} className="mt-3 text-ink-soft!" />
+            <PhotoCredit asset={mediaFor("kigeziGroup")} className="mt-3 text-fg-soft!" />
           </div>
           <div className="space-y-10 lg:col-span-5" data-reveal>
             <div>
@@ -68,8 +68,8 @@ export default function AboutPage() {
           <ol className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
             {values.map(([title, text], i) => (
               <li key={title} className="bg-midnight p-6" data-reveal>
-                <p className="display tabular text-5xl text-red">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="display mt-4 text-2xl">{title}</h3>
+                <p className="display tabular text-[1.85rem] sm:text-4xl text-red">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="display mt-4 text-xl">{title}</h3>
                 <p className="mt-2 text-steel-300">{text}</p>
               </li>
             ))}
@@ -82,17 +82,17 @@ export default function AboutPage() {
           {/* Doc 03, section E: "What we are / What we are not" */}
           <SectionHeader id="fmu" title="What we are / What we are not" />
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="bg-white p-8 ring-1 ring-black/10" data-reveal>
-              <p className="eyebrow text-red-700">MOSAC</p>
+            <div className="bg-surface p-8 ring-1 ring-white/10" data-reveal>
+              <p className="eyebrow text-red-400">MOSAC</p>
               <p className="mt-3 text-lg leading-relaxed">MOSAC is a member club and event organiser subject to approval.</p>
             </div>
-            <div className="bg-white p-8 ring-1 ring-black/10" data-reveal>
-              <p className="eyebrow text-red-700">FMU</p>
+            <div className="bg-surface p-8 ring-1 ring-white/10" data-reveal>
+              <p className="eyebrow text-red-400">FMU</p>
               <p className="mt-3 text-lg leading-relaxed">FMU is the national motorsport federation.</p>
             </div>
           </div>
           <div className="mt-12 max-w-3xl space-y-4" data-reveal>
-            <h3 className="display text-3xl">Leadership</h3>
+            <h3 className="display text-2xl">Leadership</h3>
             <PendingNote />
           </div>
         </div>

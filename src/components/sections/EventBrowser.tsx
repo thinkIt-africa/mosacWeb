@@ -25,7 +25,7 @@ export function EventBrowser({ events, rows }: { events: MosacEvent[]; rows: Cal
 
   const tab = (active: boolean) =>
     `min-h-11 px-5 text-sm font-bold tracking-wide uppercase transition-colors ${
-      active ? "bg-red-600 text-white" : "bg-white text-midnight ring-1 ring-black/10 hover:bg-pit-200"
+      active ? "bg-red-600 text-white" : "bg-surface text-fg ring-1 ring-white/10 hover:bg-surface-2"
     }`;
 
   return (
@@ -41,7 +41,7 @@ export function EventBrowser({ events, rows }: { events: MosacEvent[]; rows: Cal
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-semibold">
             Year
-            <select value={year} onChange={(e) => setYear(e.target.value)} className="min-h-11 border-2 border-black/15 bg-white px-3">
+            <select value={year} onChange={(e) => setYear(e.target.value)} className="min-h-11 border-2 border-white/15 bg-surface px-3">
               <option value="all">All years</option>
               {years.map((y) => (
                 <option key={y}>{y}</option>
@@ -62,7 +62,7 @@ export function EventBrowser({ events, rows }: { events: MosacEvent[]; rows: Cal
         {shown.length} events shown
       </p>
       {shown.length === 0 ? (
-        <p className="text-ink-soft">No results yet. Try another event or year.</p>
+        <p className="text-fg-soft">No results yet. Try another event or year.</p>
       ) : view === "cards" ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((e) => (
@@ -70,7 +70,7 @@ export function EventBrowser({ events, rows }: { events: MosacEvent[]; rows: Cal
           ))}
         </div>
       ) : (
-        <div className="bg-white px-4 md:px-6">
+        <div className="bg-surface px-4 md:px-6">
           <CalendarList items={shownRows} />
         </div>
       )}

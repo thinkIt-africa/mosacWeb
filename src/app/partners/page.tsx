@@ -38,15 +38,15 @@ export default function PartnersPage() {
       <section aria-labelledby="programmes" className="py-20 md:py-28">
         <div className="container-site">
           <SectionHeader id="programmes" title="Possible programmes" />
-          <ul className="grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {programmes.map((p) => (
-              <li key={p} className="bg-white p-6 text-lg font-semibold" data-reveal>
+              <li key={p} className="bg-surface p-6 text-lg font-semibold" data-reveal>
                 {p}
               </li>
             ))}
           </ul>
           <div className="mt-12">
-            <p className="eyebrow text-ink-soft">Conceptual tiers (to be priced and approved)</p>
+            <p className="eyebrow text-fg-soft">Conceptual tiers (to be priced and approved)</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {tiers.map((t) => (
                 <li key={t} className="display bg-midnight px-4 py-2 text-xl text-white">
@@ -54,7 +54,7 @@ export default function PartnersPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 max-w-2xl text-sm text-ink-soft">
+            <p className="mt-6 max-w-2xl text-sm text-fg-soft">
               FMU affiliation is not a sponsor endorsement. Event partner logos belong on the applicable event pages with
               formal usage permissions.
             </p>
@@ -62,10 +62,10 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section aria-labelledby="partner-form" className="bg-white py-20 md:py-28">
+      <section aria-labelledby="partner-form" className="bg-surface py-20 md:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="partner-form" className="display text-5xl md:text-6xl">
+            <h2 id="partner-form" className="display text-[1.85rem] sm:text-4xl md:text-5xl">
               Request a partnership conversation
             </h2>
           </div>

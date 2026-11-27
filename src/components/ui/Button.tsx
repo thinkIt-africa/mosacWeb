@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "outline-light" | "outline-dark" | "text";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-red-600 text-white hover:bg-red-700 border-2 border-red-600 hover:border-red-700",
-  "outline-light": "border-2 border-white/80 text-white hover:bg-white hover:text-midnight",
-  "outline-dark": "border-2 border-midnight text-midnight hover:bg-midnight hover:text-white",
+  primary: "bg-red-600 text-white hover:bg-red-700 border-2 border-red-600 hover:border-red-700 shadow-[0_12px_32px_-12px_rgba(231,53,59,0.75)]",
+  "outline-light": "bg-white/5 backdrop-blur-sm border-2 border-white/70 text-white hover:bg-white hover:text-midnight",
+  "outline-dark": "border-2 border-white/80 text-white hover:bg-white hover:text-midnight",
   text: "text-current underline decoration-2 underline-offset-4 decoration-red hover:decoration-gold px-0!",
 };
 
@@ -21,8 +21,8 @@ interface Props {
 
 export function ButtonLink({ href, children, variant = "primary", external, className = "" }: Props) {
   const base =
-    "inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 text-[0.9375rem] font-bold uppercase tracking-wide transition-colors duration-200";
-  const cls = `${base} ${styles[variant]} ${className}`;
+    "group/btn inline-flex min-h-12 items-center justify-center gap-2.5 py-3 text-[0.875rem] font-bold uppercase tracking-[0.08em] [font-stretch:112%] transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98]";
+  const cls = `${base} ${variant === "text" ? "" : "btn-race"} ${styles[variant]} ${className}`;
 
   if (external) {
     return (
@@ -36,7 +36,11 @@ export function ButtonLink({ href, children, variant = "primary", external, clas
   return (
     <Link href={href} className={cls}>
       {children}
-      {variant !== "text" && <span aria-hidden="true">→</span>}
+      {variant !== "text" && (
+        <span aria-hidden="true" className="transition-transform duration-200 group-hover/btn:translate-x-1">
+          →
+        </span>
+      )}
     </Link>
   );
 }

@@ -32,18 +32,18 @@ export default async function HistoryPage() {
       <section aria-label="Timeline" className="py-20 md:py-28">
         <div className="container-site">
           {/* Doc 03, section F: never present a selected chronology as exhaustive. */}
-          <p className="max-w-2xl text-ink-soft">A selected chronology.</p>
-          <ol className="relative mt-12 border-l-2 border-midnight/15 md:ml-40">
+          <p className="max-w-2xl text-fg-soft">A selected chronology.</p>
+          <ol className="relative mt-12 border-l-2 border-white/15 md:ml-40">
             {milestones.map((m) => (
               <li key={m.year} className="relative pb-14 pl-8 last:pb-0 md:pl-12" data-reveal>
                 <span aria-hidden="true" className="absolute top-2 -left-[9px] h-4 w-4 bg-red" />
-                <p className="display tabular text-5xl text-red-700 md:absolute md:top-0 md:-left-40 md:w-32 md:text-right md:text-6xl">
+                <p className="display tabular text-[1.85rem] sm:text-4xl text-red-400 md:absolute md:top-0 md:-left-40 md:w-32 md:text-right md:text-5xl">
                   {m.year}
                 </p>
-                <h2 className="display mt-2 text-3xl md:mt-0 md:text-4xl">{m.title}</h2>
-                <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{m.text}</p>
+                <h2 className="display mt-2 text-2xl md:mt-0 md:text-3xl">{m.title}</h2>
+                <p className="mt-3 max-w-2xl text-lg leading-relaxed text-fg-soft">{m.text}</p>
                 <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span className={`font-semibold ${m.verification === "pending" ? "text-ink-soft" : "text-midnight"}`}>
+                  <span className={`font-semibold ${m.verification === "pending" ? "text-fg-soft" : "text-fg"}`}>
                     {verificationLabel[m.verification]}
                   </span>
                   {m.source && (

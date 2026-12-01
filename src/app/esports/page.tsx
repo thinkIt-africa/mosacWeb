@@ -115,13 +115,8 @@ export default async function EsportsPage() {
               <Photo asset={mediaFor("esportsLaunchGroup")} sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
             <PhotoCredit asset={mediaFor("esportsLaunchGroup")} className="mt-3 text-fg-soft!" />
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="relative aspect-square overflow-hidden bg-navy">
-                <Photo asset={mediaFor("esportsPanel")} sizes="(min-width: 1024px) 22vw, 50vw" />
-              </div>
-              <div className="relative aspect-square overflow-hidden bg-navy">
-                <Photo asset={mediaFor("esportsRound2")} sizes="(min-width: 1024px) 22vw, 50vw" />
-              </div>
+            <div className="relative mt-6 aspect-[16/9] overflow-hidden bg-navy">
+              <Photo asset={mediaFor("esportsPanel")} sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
         </div>

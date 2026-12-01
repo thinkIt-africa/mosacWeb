@@ -99,17 +99,6 @@ export const media = {
     credit,
     focal: "55% 50%",
   },
-  esportsRound2: {
-    id: "asset-008",
-    src: "/images/photos/esports-2026-round-2.jpg",
-    width: 2400,
-    height: 1600,
-    alt: "A speaker addressing a small group in an indoor esports event room.",
-    event: "thinkIT FMU Esports Championship 2026, Round 2",
-    sourceFile: "DSC_3285.jpg",
-    credit,
-    focal: "60% 40%",
-  },
   esportsProgrammes: {
     id: "asset-esports-programmes",
     src: "/images/photos/esports-2026-programmes.jpg",

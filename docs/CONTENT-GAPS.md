@@ -9,7 +9,8 @@ What the site still needs before launch, by page. Updated 17 Nov 2026.
 - [x] Esports rounds now follow the thinkIT platform (17 Nov)
 - [x] Archive galleries curated for Lukaya 2017, Elgon 2018, Kapeeka 2019, Jinja 2021, Kigezi 2022 (17 Nov)
 - [ ] An esports hero photo: a driver on a simulator, from the Round 1 / Round 2 folders
-- [ ] DSC_3285.jpg (Esports Round 2) and _12A0514.jpg (press launch) named in doc 04 — not in the "MOSAC Images" folder
+- [ ] _12A0514.jpg (press launch) named in doc 04 — not in the "MOSAC Images" folder
+- DSC_3285.jpg (Esports Round 2) removed from the site on request (1 Dec 2026)
 - [ ] Kabalega Rally 2024 photos (no folder yet)
 - [ ] A short, silent hero video loop (optional; FIA-style homepage hero)
 - [ ] Dates for esports Rounds 1 and 2 (the thinkIT platform shows none)

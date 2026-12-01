@@ -20,7 +20,7 @@ export const events: MosacEvent[] = [
     summary:
       "MOSAC was named technical organiser for the thinkIT FMU Esports Championship, with FMU sanctioning the series.",
     cover: "esportsHero",
-    gallery: ["esportsLaunchGroup", "esportsRound2", "esportsPanel", "esportsHandover", "esportsBackdrop", "esportsProgrammes"],
+    gallery: ["esportsLaunchGroup", "esportsPanel", "esportsHandover", "esportsBackdrop", "esportsProgrammes"],
     verification: "verified-public",
   },
   {

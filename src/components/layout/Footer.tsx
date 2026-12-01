@@ -47,7 +47,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-          <p>Photography: MOSAC archive; photographer credits pending confirmation.</p>
+          <p>Photographer credits pending confirmation.</p>
         </div>
       </div>
     </footer>

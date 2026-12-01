@@ -76,8 +76,9 @@ export function Gallery({ items }: { items: MediaAsset[] }) {
             </figure>
             <figcaption className="container-site flex items-center justify-between gap-4 py-4 text-sm">
               <span>
-                {current.alt}
-                <span className="block text-steel-300">
+                {/* Only captions taken from the documents are shown; the rest wait for official wording. */}
+                {current.caption}
+                <span className={current.caption ? "block text-steel-300" : "text-steel-300"}>
                   {current.event} · Photo: {current.credit}
                 </span>
               </span>

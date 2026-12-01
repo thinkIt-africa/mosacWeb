@@ -8,7 +8,7 @@ import { archiveMedia } from "./archive-media";
  * Files in /public/images are web copies (max 2400px, metadata stripped) of the originals in the
  * "MOSAC Images" folder. Originals stay in Drive. See public/images/README.md.
  */
-const credit = "MOSAC archive"; // Photographer credits to be added per image when supplied.
+const credit = "credit pending"; // Doc 04: photographer credits PENDING; add per image when supplied.
 
 export const media = {
   heroKigeziArch: {
@@ -20,6 +20,7 @@ export const media = {
     event: "Kigezi Boona 2022",
     sourceFile: "KIGEZI BOONA 2022/IMG_7723.JPG",
     credit,
+    caption: "Rally car passing beneath the illuminated Kigezi Boona 2022 event arch at night.", // doc 04
     focal: "45% 70%",
   },
   kigeziCelebration: {
@@ -31,6 +32,7 @@ export const media = {
     event: "Kigezi Boona 2022",
     sourceFile: "KIGEZI BOONA 2022/IMG_9886.jpg",
     credit,
+    caption: "Two men celebrating beside a rally car at a Kigezi Boona event.", // doc 04
     focal: "55% 35%",
   },
   kigeziGroup: {
@@ -42,6 +44,7 @@ export const media = {
     event: "Kigezi Boona 2022",
     sourceFile: "KIGEZI BOONA 2022/IMG_9966.jpg",
     credit,
+    caption: "Group of people posing with a rally car at the Kigezi Boona event.", // doc 04
     focal: "50% 45%",
   },
   kigeziCrew: {
@@ -64,6 +67,7 @@ export const media = {
     event: "Kapeeka 2019",
     sourceFile: "KAPEEKA 2019/01.jpg",
     credit,
+    caption: "Two motorsport participants in orange race suits at an outdoor event.", // doc 04
     focal: "50% 40%",
   },
   elgonStage: {
@@ -75,6 +79,7 @@ export const media = {
     event: "Oryx Elgon 2018",
     sourceFile: "ORYX ELGON  2018/DSC_0073.JPG",
     credit,
+    caption: "Green rally car crossing a red-earth course beside a waterway during an event.", // doc 04
     focal: "80% 70%",
   },
   esportsPanel: {
@@ -97,6 +102,7 @@ export const media = {
     event: "thinkIT FMU Esports Championship 2026, press launch",
     sourceFile: "_12A0514.jpg",
     credit,
+    caption: "Press backdrop for the thinkIT FMU Esports Championship 2026, behind event stools.", // doc 04
     focal: "55% 50%",
   },
   esportsProgrammes: {
@@ -119,6 +125,7 @@ export const media = {
     event: "thinkIT FMU Esports Championship 2026, press launch",
     sourceFile: "ESport Pressa 5.jpeg",
     credit,
+    caption: "A group poses at Fun Station before the thinkIT FMU Esports Championship 2026 backdrop.", // doc 04
     focal: "50% 40%",
   },
   esportsHandover: {

@@ -33,6 +33,11 @@ export interface MediaAsset {
   /** Original file name in the MOSAC Drive archive ("04 — MOSAC Photo, Source & Rights Register"). */
   sourceFile?: string;
   credit: string;
+  /**
+   * Visible caption. Only set when the wording comes from the documents (doc 04 suggested alt text).
+   * Left empty until official captions are signed off; `alt` stays for screen readers.
+   */
+  caption?: string;
   /** CSS object-position for the focal point, e.g. "50% 70%". */
   focal?: string;
 }

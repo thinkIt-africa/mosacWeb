@@ -4,7 +4,7 @@ import type { MediaAsset } from "@/types/content";
  * Archive photos curated from the "MOSAC Images" folder, 5–9 per event (03, section O:
  * curate small sets rather than publishing bulk archives). Web copies live in /public/images/archive.
  */
-const credit = "MOSAC archive";
+const credit = "credit pending"; // Doc 04: photographer credits PENDING
 
 export const archiveMedia: Record<string, MediaAsset> = {
   "lukaya-2017-dust": {

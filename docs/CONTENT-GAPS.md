@@ -14,7 +14,8 @@ What the site still needs before launch, by page. Updated 17 Nov 2026.
 - [ ] Kabalega Rally 2024 photos (no folder yet)
 - [ ] A short, silent hero video loop (optional; FIA-style homepage hero)
 - [ ] Dates for esports Rounds 1 and 2 (the thinkIT platform shows none)
-- [ ] Photographer names for image credits (currently "MOSAC archive")
+- [ ] Photographer names for image credits (currently "credit pending")
+- [ ] Official captions for every photo. Only the 7 captions suggested in doc 04 are shown; all others are blank until signed off
 
 ## Deferred (Phase 3–4)
 
